@@ -23,6 +23,7 @@ sentence-transformers==2.2.2
 transformers==4.36.0
 torch==2.1.0
 scikit-learn==1.3.2
+tf-keras==2.20.1  # Fix Keras 3 compatibility for sentence-transformers
 
 # Vector databases
 faiss-cpu==1.7.4  # Primary choice for local deployment
