@@ -1,0 +1,783 @@
+2025-09-01 14:35:19 | WARNING | techdocrag.processing.text_processor:__init__:48 | spaCy model not found, using basic processing
+2025-09-01 14:35:19 | INFO | techdocrag.processing.text_processor:__init__:60 | TextProcessor initialized
+2025-09-01 14:35:49 | ERROR | techdocrag.processing.embedding_generator:_initialize_model:279 | Failed to initialize embedding model: No module named 'sklearn.utils'
+2025-09-01 14:42:28 | INFO | techdocrag.processing.text_processor:__init__:60 | TextProcessor initialized
+2025-09-01 14:42:28 | ERROR | techdocrag.processing.text_processor:chunk_text:489 | Error in chunk_text: OTHER
+2025-09-01 14:42:31 | ERROR | techdocrag.processing.embedding_generator:_initialize_model:279 | Failed to initialize embedding model: No module named 'sklearn.utils'
+2025-09-01 14:45:24 | INFO | techdocrag.processing.text_processor:__init__:60 | TextProcessor initialized
+2025-09-01 14:45:24 | ERROR | techdocrag.processing.text_processor:chunk_text:489 | Error in chunk_text: OTHER
+2025-09-01 14:45:26 | ERROR | techdocrag.processing.embedding_generator:_initialize_model:279 | Failed to initialize embedding model: No module named 'sklearn.utils'
+2025-09-01 14:45:26 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-09-01 14:47:39 | INFO | techdocrag.processing.text_processor:__init__:60 | TextProcessor initialized
+2025-09-01 14:47:39 | ERROR | techdocrag.processing.text_processor:chunk_text:489 | Error in chunk_text: OTHER
+2025-09-01 14:47:41 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-09-01 14:47:41 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-09-01 14:47:41 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-09-01 14:47:41 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-09-01 14:47:41 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 3 chunks
+2025-09-01 14:47:41 | ERROR | techdocrag.processing.embedding_generator:generate_embeddings:103 | Embedding generation failed: 'str' object has no attribute 'embedding'
+2025-09-01 14:47:41 | ERROR | techdocrag.utils.logging:__exit__:56 | Operation failed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-09-01 14:47:41 | INFO | techdocrag.retrieval.vector_store:__init__:49 | VectorStore initialized with faiss backend
+2025-09-01 14:47:41 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-09-01 14:47:41 | INFO | techdocrag.retrieval.vector_store:__init__:49 | VectorStore initialized with faiss backend
+2025-09-01 14:47:41 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-09-01 14:47:41 | INFO | techdocrag.retrieval.vector_store:__init__:49 | VectorStore initialized with faiss backend
+2025-09-01 14:47:41 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-09-01 17:13:10 | INFO | techdocrag.processing.text_processor:__init__:60 | TextProcessor initialized
+2025-09-01 17:13:10 | ERROR | techdocrag.processing.text_processor:chunk_text:489 | Error in chunk_text: OTHER
+2025-09-01 17:13:14 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-09-01 17:13:14 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-09-01 17:13:14 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-09-01 17:13:14 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-09-01 17:13:14 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 3 chunks
+2025-09-01 17:13:14 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:84 | Found 0 cached embeddings, generating 3 new embeddings
+2025-09-01 17:13:14 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:99 | Successfully generated embeddings for all 3 chunks
+2025-09-01 17:13:14 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-09-01 17:13:14 | INFO | techdocrag.retrieval.vector_store:__init__:49 | VectorStore initialized with faiss backend
+2025-09-01 17:13:14 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-09-01 17:13:14 | INFO | techdocrag.retrieval.vector_store:__init__:49 | VectorStore initialized with faiss backend
+2025-09-01 17:13:14 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-09-01 17:13:14 | INFO | techdocrag.retrieval.vector_store:__init__:49 | VectorStore initialized with faiss backend
+2025-09-01 17:13:14 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 13:06:31 | INFO | techdocrag.processing.text_processor:__init__:60 | TextProcessor initialized
+2025-10-03 13:06:31 | ERROR | techdocrag.processing.text_processor:chunk_text:489 | Error in chunk_text: OTHER
+2025-10-03 13:06:35 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 13:06:35 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 13:06:35 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 13:06:35 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 13:06:35 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 3 chunks
+2025-10-03 13:06:35 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:84 | Found 3 cached embeddings, generating 0 new embeddings
+2025-10-03 13:06:35 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:99 | Successfully generated embeddings for all 3 chunks
+2025-10-03 13:06:35 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-10-03 13:06:35 | INFO | techdocrag.retrieval.vector_store:__init__:49 | VectorStore initialized with faiss backend
+2025-10-03 13:06:35 | ERROR | techdocrag.retrieval.vector_store:add_chunks:692 | Failed to add chunks: name 'faiss' is not defined
+2025-10-03 13:06:35 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 13:06:35 | INFO | techdocrag.retrieval.vector_store:__init__:49 | VectorStore initialized with faiss backend
+2025-10-03 13:06:35 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 13:06:35 | INFO | techdocrag.retrieval.vector_store:__init__:49 | VectorStore initialized with faiss backend
+2025-10-03 13:06:35 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 13:10:16 | INFO | techdocrag.processing.text_processor:__init__:60 | TextProcessor initialized
+2025-10-03 13:10:16 | ERROR | techdocrag.processing.text_processor:chunk_text:489 | Error in chunk_text: OTHER
+2025-10-03 13:10:17 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 13:10:17 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 13:10:17 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 13:10:17 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 13:10:17 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 3 chunks
+2025-10-03 13:10:17 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:84 | Found 3 cached embeddings, generating 0 new embeddings
+2025-10-03 13:10:17 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:99 | Successfully generated embeddings for all 3 chunks
+2025-10-03 13:10:17 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-10-03 13:10:17 | INFO | techdocrag.retrieval.vector_store:__init__:56 | VectorStore initialized with faiss backend
+2025-10-03 13:10:17 | WARNING | techdocrag.retrieval.vector_store:_add_to_faiss:269 | Not enough vectors to train IVF index
+2025-10-03 13:10:17 | INFO | techdocrag.retrieval.vector_store:add_chunks:696 | Successfully added 2 chunks to faiss
+2025-10-03 13:10:17 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 13:10:17 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 13:10:17 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 13:10:17 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 13:10:17 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 1 chunks
+2025-10-03 13:10:17 | ERROR | techdocrag.processing.embedding_generator:generate_embeddings:103 | Embedding generation failed: 'str' object has no attribute 'embedding'
+2025-10-03 13:10:17 | ERROR | techdocrag.utils.logging:__exit__:56 | Operation failed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-10-03 13:10:17 | ERROR | techdocrag.retrieval.vector_store:search:382 | Vector search failed: Embedding generation failed: 'str' object has no attribute 'embedding'
+2025-10-03 13:10:17 | ERROR | techdocrag.utils.logging:__exit__:56 | Operation failed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 13:10:17 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 13:10:17 | INFO | techdocrag.retrieval.vector_store:__init__:56 | VectorStore initialized with faiss backend
+2025-10-03 13:10:17 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 13:10:17 | INFO | techdocrag.retrieval.result_fusion:__init__:54 | ResultFusion initialized with algorithm: rrf
+2025-10-03 13:10:17 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 13:10:17 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 13:10:17 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 13:10:17 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 13:10:17 | INFO | techdocrag.retrieval.hybrid_retriever:__init__:53 | HybridRetriever initialized with semantic and keyword search
+2025-10-03 13:10:17 | INFO | techdocrag.retrieval.vector_store:__init__:56 | VectorStore initialized with faiss backend
+2025-10-03 13:10:17 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 13:10:17 | INFO | techdocrag.retrieval.result_fusion:__init__:54 | ResultFusion initialized with algorithm: rrf
+2025-10-03 13:10:17 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 13:10:17 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 13:10:17 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 13:10:17 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 13:10:17 | INFO | techdocrag.retrieval.hybrid_retriever:__init__:53 | HybridRetriever initialized with semantic and keyword search
+2025-10-03 13:10:17 | INFO | techdocrag.reasoning.calculation_engine:__init__:62 | CalculationEngine initialized
+2025-10-03 13:22:51 | INFO | techdocrag.processing.text_processor:__init__:60 | TextProcessor initialized
+2025-10-03 13:22:51 | ERROR | techdocrag.processing.text_processor:chunk_text:489 | Error in chunk_text: OTHER
+2025-10-03 13:22:53 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 13:22:53 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 13:22:53 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 13:22:53 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 13:22:53 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 3 chunks
+2025-10-03 13:22:53 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:84 | Found 3 cached embeddings, generating 0 new embeddings
+2025-10-03 13:22:53 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:99 | Successfully generated embeddings for all 3 chunks
+2025-10-03 13:22:53 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-10-03 13:22:53 | INFO | techdocrag.retrieval.vector_store:__init__:49 | VectorStore initialized with faiss backend
+2025-10-03 13:22:53 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 13:22:53 | INFO | techdocrag.retrieval.vector_store:__init__:49 | VectorStore initialized with faiss backend
+2025-10-03 13:22:53 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 13:22:53 | INFO | techdocrag.retrieval.vector_store:__init__:49 | VectorStore initialized with faiss backend
+2025-10-03 13:22:53 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 13:26:13 | INFO | techdocrag.processing.text_processor:__init__:60 | TextProcessor initialized
+2025-10-03 13:26:13 | ERROR | techdocrag.processing.text_processor:chunk_text:489 | Error in chunk_text: OTHER
+2025-10-03 13:26:14 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 13:26:14 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 13:26:14 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 13:26:14 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 13:26:14 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 3 chunks
+2025-10-03 13:26:14 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:84 | Found 3 cached embeddings, generating 0 new embeddings
+2025-10-03 13:26:14 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:99 | Successfully generated embeddings for all 3 chunks
+2025-10-03 13:26:14 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-10-03 13:26:14 | INFO | techdocrag.retrieval.vector_store:__init__:49 | VectorStore initialized with faiss backend
+2025-10-03 13:26:14 | INFO | techdocrag.retrieval.vector_store:add_chunks:196 | Adding 2 chunks to vector store
+2025-10-03 13:26:14 | ERROR | techdocrag.retrieval.vector_store:add_chunks:233 | Failed to add chunks: name 'faiss' is not defined
+2025-10-03 13:26:14 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 13:26:14 | INFO | techdocrag.retrieval.vector_store:__init__:49 | VectorStore initialized with faiss backend
+2025-10-03 13:26:14 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 13:26:14 | INFO | techdocrag.retrieval.vector_store:__init__:49 | VectorStore initialized with faiss backend
+2025-10-03 13:26:14 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 13:26:46 | INFO | techdocrag.processing.text_processor:__init__:60 | TextProcessor initialized
+2025-10-03 13:26:46 | ERROR | techdocrag.processing.text_processor:chunk_text:489 | Error in chunk_text: OTHER
+2025-10-03 13:26:48 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 13:26:48 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 13:26:48 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 13:26:48 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 13:26:48 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 3 chunks
+2025-10-03 13:26:48 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:84 | Found 3 cached embeddings, generating 0 new embeddings
+2025-10-03 13:26:48 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:99 | Successfully generated embeddings for all 3 chunks
+2025-10-03 13:26:48 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-10-03 13:26:48 | INFO | techdocrag.retrieval.vector_store:__init__:56 | VectorStore initialized with faiss backend
+2025-10-03 13:26:48 | INFO | techdocrag.retrieval.vector_store:add_chunks:203 | Adding 2 chunks to vector store
+2025-10-03 13:26:48 | WARNING | techdocrag.retrieval.vector_store:_add_to_faiss:312 | Not enough vectors to train IVF index
+2025-10-03 13:26:48 | INFO | techdocrag.retrieval.vector_store:add_chunks:237 | Successfully added 2 chunks to faiss
+2025-10-03 13:26:48 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 13:26:48 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 13:26:48 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 13:26:48 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 13:26:48 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 1 chunks
+2025-10-03 13:26:48 | ERROR | techdocrag.processing.embedding_generator:generate_embeddings:103 | Embedding generation failed: 'str' object has no attribute 'embedding'
+2025-10-03 13:26:48 | ERROR | techdocrag.utils.logging:__exit__:56 | Operation failed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-10-03 13:26:48 | ERROR | techdocrag.retrieval.vector_store:search:425 | Vector search failed: Embedding generation failed: 'str' object has no attribute 'embedding'
+2025-10-03 13:26:48 | ERROR | techdocrag.utils.logging:__exit__:56 | Operation failed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 13:26:48 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 13:26:48 | INFO | techdocrag.retrieval.vector_store:__init__:56 | VectorStore initialized with faiss backend
+2025-10-03 13:26:48 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 13:26:48 | INFO | techdocrag.retrieval.vector_store:__init__:56 | VectorStore initialized with faiss backend
+2025-10-03 13:26:48 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 13:28:40 | INFO | techdocrag.processing.text_processor:__init__:60 | TextProcessor initialized
+2025-10-03 13:28:40 | ERROR | techdocrag.processing.text_processor:chunk_text:489 | Error in chunk_text: OTHER
+2025-10-03 13:28:41 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 13:28:41 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 13:28:41 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 13:28:41 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 13:28:41 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 3 chunks
+2025-10-03 13:28:41 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:84 | Found 3 cached embeddings, generating 0 new embeddings
+2025-10-03 13:28:41 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:99 | Successfully generated embeddings for all 3 chunks
+2025-10-03 13:28:41 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-10-03 13:28:41 | INFO | techdocrag.retrieval.vector_store:__init__:56 | VectorStore initialized with faiss backend
+2025-10-03 13:28:41 | INFO | techdocrag.retrieval.vector_store:add_chunks:203 | Adding 2 chunks to vector store
+2025-10-03 13:28:41 | WARNING | techdocrag.retrieval.vector_store:_add_to_faiss:312 | Not enough vectors to train IVF index
+2025-10-03 13:28:41 | INFO | techdocrag.retrieval.vector_store:add_chunks:237 | Successfully added 2 chunks to faiss
+2025-10-03 13:28:41 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 13:28:41 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 13:28:41 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 13:28:41 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 13:28:41 | ERROR | techdocrag.retrieval.vector_store:search:423 | Vector search failed: 'list' object has no attribute 'reshape'
+2025-10-03 13:28:41 | ERROR | techdocrag.utils.logging:__exit__:56 | Operation failed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 13:28:41 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 13:28:41 | INFO | techdocrag.retrieval.vector_store:__init__:56 | VectorStore initialized with faiss backend
+2025-10-03 13:28:41 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 13:28:41 | INFO | techdocrag.retrieval.vector_store:__init__:56 | VectorStore initialized with faiss backend
+2025-10-03 13:28:41 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 13:29:24 | INFO | techdocrag.processing.text_processor:__init__:60 | TextProcessor initialized
+2025-10-03 13:29:24 | ERROR | techdocrag.processing.text_processor:chunk_text:489 | Error in chunk_text: OTHER
+2025-10-03 13:29:26 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 13:29:26 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 13:29:26 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 13:29:26 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 13:29:26 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 3 chunks
+2025-10-03 13:29:26 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:84 | Found 3 cached embeddings, generating 0 new embeddings
+2025-10-03 13:29:26 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:99 | Successfully generated embeddings for all 3 chunks
+2025-10-03 13:29:26 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-10-03 13:29:26 | INFO | techdocrag.retrieval.vector_store:__init__:56 | VectorStore initialized with faiss backend
+2025-10-03 13:29:26 | INFO | techdocrag.retrieval.vector_store:add_chunks:203 | Adding 2 chunks to vector store
+2025-10-03 13:29:26 | WARNING | techdocrag.retrieval.vector_store:_add_to_faiss:312 | Not enough vectors to train IVF index
+2025-10-03 13:29:26 | INFO | techdocrag.retrieval.vector_store:add_chunks:237 | Successfully added 2 chunks to faiss
+2025-10-03 13:29:26 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 13:29:26 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 13:29:26 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 13:29:26 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 13:29:26 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 13:29:26 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 13:29:26 | INFO | techdocrag.retrieval.vector_store:__init__:56 | VectorStore initialized with faiss backend
+2025-10-03 13:29:26 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 13:29:26 | INFO | techdocrag.retrieval.vector_store:__init__:56 | VectorStore initialized with faiss backend
+2025-10-03 13:29:26 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 13:29:34 | INFO | techdocrag.processing.text_processor:__init__:60 | TextProcessor initialized
+2025-10-03 13:29:34 | ERROR | techdocrag.processing.text_processor:chunk_text:489 | Error in chunk_text: OTHER
+2025-10-03 13:29:35 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 13:29:35 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 13:29:35 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 13:29:35 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 13:29:35 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 3 chunks
+2025-10-03 13:29:35 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:84 | Found 3 cached embeddings, generating 0 new embeddings
+2025-10-03 13:29:35 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:99 | Successfully generated embeddings for all 3 chunks
+2025-10-03 13:29:35 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-10-03 13:29:35 | INFO | techdocrag.retrieval.vector_store:__init__:56 | VectorStore initialized with faiss backend
+2025-10-03 13:29:35 | INFO | techdocrag.retrieval.vector_store:add_chunks:203 | Adding 2 chunks to vector store
+2025-10-03 13:29:35 | WARNING | techdocrag.retrieval.vector_store:_add_to_faiss:312 | Not enough vectors to train IVF index
+2025-10-03 13:29:35 | INFO | techdocrag.retrieval.vector_store:add_chunks:237 | Successfully added 2 chunks to faiss
+2025-10-03 13:29:35 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 13:29:35 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 13:29:35 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 13:29:35 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 13:29:35 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 13:29:35 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 13:29:35 | INFO | techdocrag.retrieval.vector_store:__init__:56 | VectorStore initialized with faiss backend
+2025-10-03 13:29:35 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 13:29:35 | INFO | techdocrag.retrieval.vector_store:__init__:56 | VectorStore initialized with faiss backend
+2025-10-03 13:29:35 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 15:20:12 | INFO | techdocrag.processing.text_processor:__init__:60 | TextProcessor initialized
+2025-10-03 15:20:12 | ERROR | techdocrag.processing.text_processor:chunk_text:489 | Error in chunk_text: OTHER
+2025-10-03 15:20:14 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 15:20:14 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 15:20:14 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 15:20:14 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 15:20:14 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 3 chunks
+2025-10-03 15:20:14 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:84 | Found 3 cached embeddings, generating 0 new embeddings
+2025-10-03 15:20:14 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:99 | Successfully generated embeddings for all 3 chunks
+2025-10-03 15:20:14 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-10-03 15:20:14 | INFO | techdocrag.retrieval.vector_store:__init__:56 | VectorStore initialized with faiss backend
+2025-10-03 15:20:14 | INFO | techdocrag.retrieval.vector_store:add_chunks:203 | Adding 2 chunks to vector store
+2025-10-03 15:20:14 | WARNING | techdocrag.retrieval.vector_store:_add_to_faiss:312 | Not enough vectors to train IVF index
+2025-10-03 15:20:14 | INFO | techdocrag.retrieval.vector_store:add_chunks:237 | Successfully added 2 chunks to faiss
+2025-10-03 15:20:14 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 15:20:14 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 15:20:14 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 15:20:14 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 15:20:14 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 15:20:14 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 15:20:14 | INFO | techdocrag.retrieval.vector_store:__init__:56 | VectorStore initialized with faiss backend
+2025-10-03 15:20:14 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 15:20:14 | INFO | techdocrag.retrieval.vector_store:__init__:56 | VectorStore initialized with faiss backend
+2025-10-03 15:20:14 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 16:03:28 | INFO | techdocrag.processing.text_processor:__init__:60 | TextProcessor initialized
+2025-10-03 16:03:28 | ERROR | techdocrag.processing.text_processor:chunk_text:489 | Error in chunk_text: OTHER
+2025-10-03 16:03:30 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 16:03:30 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 16:03:30 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 16:03:30 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 16:03:30 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 3 chunks
+2025-10-03 16:03:30 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:84 | Found 3 cached embeddings, generating 0 new embeddings
+2025-10-03 16:03:30 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:99 | Successfully generated embeddings for all 3 chunks
+2025-10-03 16:03:30 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-10-03 16:03:30 | INFO | techdocrag.retrieval.vector_store:__init__:56 | VectorStore initialized with faiss backend
+2025-10-03 16:03:30 | INFO | techdocrag.retrieval.vector_store:add_chunks:203 | Adding 2 chunks to vector store
+2025-10-03 16:03:30 | WARNING | techdocrag.retrieval.vector_store:_add_to_faiss:312 | Not enough vectors to train IVF index
+2025-10-03 16:03:30 | INFO | techdocrag.retrieval.vector_store:add_chunks:237 | Successfully added 2 chunks to faiss
+2025-10-03 16:03:30 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 16:03:30 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 16:03:30 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 16:03:30 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 16:03:30 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 16:03:30 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 16:03:30 | INFO | techdocrag.retrieval.keyword_searcher:add_documents_batch:95 | Indexing 1 documents for keyword search
+2025-10-03 16:03:30 | INFO | techdocrag.retrieval.keyword_searcher:add_documents_batch:107 | Indexed 1 documents. Total: 2
+2025-10-03 16:03:30 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.add_document::keyword_indexing
+2025-10-03 16:03:30 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.search::keyword_search
+2025-10-03 16:03:30 | INFO | techdocrag.retrieval.vector_store:__init__:56 | VectorStore initialized with faiss backend
+2025-10-03 16:03:30 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 16:03:30 | INFO | techdocrag.retrieval.vector_store:__init__:56 | VectorStore initialized with faiss backend
+2025-10-03 16:03:30 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 16:06:46 | INFO | techdocrag.processing.text_processor:__init__:60 | TextProcessor initialized
+2025-10-03 16:06:46 | ERROR | techdocrag.processing.text_processor:chunk_text:489 | Error in chunk_text: OTHER
+2025-10-03 16:06:47 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 16:06:47 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 16:06:47 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 16:06:47 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 16:06:47 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 3 chunks
+2025-10-03 16:06:47 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:84 | Found 3 cached embeddings, generating 0 new embeddings
+2025-10-03 16:06:47 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:99 | Successfully generated embeddings for all 3 chunks
+2025-10-03 16:06:47 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-10-03 16:06:47 | INFO | techdocrag.retrieval.vector_store:__init__:56 | VectorStore initialized with faiss backend
+2025-10-03 16:06:47 | INFO | techdocrag.retrieval.vector_store:add_chunks:203 | Adding 2 chunks to vector store
+2025-10-03 16:06:47 | WARNING | techdocrag.retrieval.vector_store:_add_to_faiss:313 | Not enough vectors to train IVF index
+2025-10-03 16:06:47 | INFO | techdocrag.retrieval.vector_store:add_chunks:237 | Successfully added 2 chunks to faiss
+2025-10-03 16:06:47 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 16:06:47 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 16:06:47 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 16:06:47 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 16:06:47 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 16:06:47 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 16:06:47 | INFO | techdocrag.retrieval.keyword_searcher:add_documents_batch:95 | Indexing 1 documents for keyword search
+2025-10-03 16:06:47 | INFO | techdocrag.retrieval.keyword_searcher:add_documents_batch:107 | Indexed 1 documents. Total: 2
+2025-10-03 16:06:47 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.add_document::keyword_indexing
+2025-10-03 16:06:47 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.search::keyword_search
+2025-10-03 16:06:47 | INFO | techdocrag.retrieval.vector_store:__init__:56 | VectorStore initialized with faiss backend
+2025-10-03 16:06:47 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 16:06:47 | INFO | techdocrag.retrieval.result_fusion:__init__:54 | ResultFusion initialized with algorithm: rrf
+2025-10-03 16:06:47 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 16:06:47 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 16:06:47 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 16:06:47 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 16:06:47 | INFO | techdocrag.retrieval.hybrid_retriever:__init__:53 | HybridRetriever initialized with semantic and keyword search
+2025-10-03 16:06:47 | INFO | techdocrag.retrieval.vector_store:add_documents_batch:172 | Adding 2 documents to vector store
+2025-10-03 16:06:47 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 16:06:47 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 16:06:47 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 16:06:47 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 16:06:47 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 1 chunks
+2025-10-03 16:06:47 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:84 | Found 1 cached embeddings, generating 0 new embeddings
+2025-10-03 16:06:47 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:99 | Successfully generated embeddings for all 1 chunks
+2025-10-03 16:06:47 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-10-03 16:06:47 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 1 chunks
+2025-10-03 16:06:47 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:84 | Found 0 cached embeddings, generating 1 new embeddings
+2025-10-03 16:06:47 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:99 | Successfully generated embeddings for all 1 chunks
+2025-10-03 16:06:47 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-10-03 16:06:47 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 1 chunks
+2025-10-03 16:06:47 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:84 | Found 0 cached embeddings, generating 1 new embeddings
+2025-10-03 16:06:47 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:99 | Successfully generated embeddings for all 1 chunks
+2025-10-03 16:06:47 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-10-03 16:06:47 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 1 chunks
+2025-10-03 16:06:47 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:84 | Found 0 cached embeddings, generating 1 new embeddings
+2025-10-03 16:06:47 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:99 | Successfully generated embeddings for all 1 chunks
+2025-10-03 16:06:47 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-10-03 16:06:47 | WARNING | techdocrag.retrieval.vector_store:_add_to_faiss:313 | Not enough vectors to train IVF index
+2025-10-03 16:06:47 | INFO | techdocrag.retrieval.vector_store:add_documents_batch:194 | Successfully added 4 vectors to faiss
+2025-10-03 16:06:47 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.add_documents_batch::vector_store_batch_add
+2025-10-03 16:06:47 | INFO | techdocrag.retrieval.keyword_searcher:add_documents_batch:95 | Indexing 2 documents for keyword search
+2025-10-03 16:06:47 | INFO | techdocrag.retrieval.keyword_searcher:add_documents_batch:107 | Indexed 2 documents. Total: 4
+2025-10-03 16:06:47 | INFO | techdocrag.retrieval.hybrid_retriever:add_documents_batch:141 | Added 2 documents to retrieval indexes
+2025-10-03 16:06:47 | INFO | techdocrag.retrieval.hybrid_retriever:retrieve:80 | Hybrid retrieval for query: software engineer experience...
+2025-10-03 16:06:47 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 16:06:47 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 16:06:47 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 16:06:47 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.search::keyword_search
+2025-10-03 16:06:47 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.search::keyword_search
+2025-10-03 16:06:47 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.search::keyword_search
+2025-10-03 16:06:47 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.result_fusion.fuse_results::result_fusion
+2025-10-03 16:06:47 | INFO | techdocrag.retrieval.hybrid_retriever:retrieve:109 | Retrieved 4 results (semantic: 4, keyword: 1)
+2025-10-03 16:06:47 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.hybrid_retriever.retrieve::hybrid_retrieval
+2025-10-03 16:06:47 | INFO | techdocrag.retrieval.vector_store:__init__:56 | VectorStore initialized with faiss backend
+2025-10-03 16:06:47 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 16:06:47 | INFO | techdocrag.retrieval.result_fusion:__init__:54 | ResultFusion initialized with algorithm: rrf
+2025-10-03 16:06:47 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 16:06:47 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 16:06:47 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 16:06:47 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 16:06:47 | INFO | techdocrag.retrieval.hybrid_retriever:__init__:53 | HybridRetriever initialized with semantic and keyword search
+2025-10-03 16:06:47 | INFO | techdocrag.reasoning.calculation_engine:__init__:62 | CalculationEngine initialized
+2025-10-03 16:15:49 | INFO | techdocrag.processing.text_processor:__init__:60 | TextProcessor initialized
+2025-10-03 16:15:49 | ERROR | techdocrag.processing.text_processor:chunk_text:489 | Error in chunk_text: OTHER
+2025-10-03 16:15:50 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 16:15:50 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 16:15:50 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 16:15:50 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 16:15:50 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 3 chunks
+2025-10-03 16:15:50 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:84 | Found 3 cached embeddings, generating 0 new embeddings
+2025-10-03 16:15:50 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:99 | Successfully generated embeddings for all 3 chunks
+2025-10-03 16:15:50 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-10-03 16:15:50 | INFO | techdocrag.retrieval.vector_store:__init__:56 | VectorStore initialized with faiss backend
+2025-10-03 16:15:50 | INFO | techdocrag.retrieval.vector_store:add_chunks:203 | Adding 2 chunks to vector store
+2025-10-03 16:15:50 | WARNING | techdocrag.retrieval.vector_store:_add_to_faiss:313 | Not enough vectors to train IVF index
+2025-10-03 16:15:50 | INFO | techdocrag.retrieval.vector_store:add_chunks:237 | Successfully added 2 chunks to faiss
+2025-10-03 16:15:50 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 16:15:50 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 16:15:50 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 16:15:50 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 16:15:50 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 16:15:50 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 16:15:50 | INFO | techdocrag.retrieval.keyword_searcher:add_documents_batch:95 | Indexing 1 documents for keyword search
+2025-10-03 16:15:50 | INFO | techdocrag.retrieval.keyword_searcher:add_documents_batch:107 | Indexed 1 documents. Total: 2
+2025-10-03 16:15:50 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.add_document::keyword_indexing
+2025-10-03 16:15:50 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.search::keyword_search
+2025-10-03 16:15:50 | INFO | techdocrag.retrieval.vector_store:__init__:56 | VectorStore initialized with faiss backend
+2025-10-03 16:15:50 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 16:15:50 | INFO | techdocrag.retrieval.result_fusion:__init__:54 | ResultFusion initialized with algorithm: rrf
+2025-10-03 16:15:50 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 16:15:50 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 16:15:50 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 16:15:50 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 16:15:50 | INFO | techdocrag.retrieval.hybrid_retriever:__init__:53 | HybridRetriever initialized with semantic and keyword search
+2025-10-03 16:15:50 | INFO | techdocrag.retrieval.vector_store:add_documents_batch:172 | Adding 2 documents to vector store
+2025-10-03 16:15:50 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 16:15:50 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 16:15:50 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 16:15:50 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 16:15:50 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 1 chunks
+2025-10-03 16:15:50 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:84 | Found 1 cached embeddings, generating 0 new embeddings
+2025-10-03 16:15:50 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:99 | Successfully generated embeddings for all 1 chunks
+2025-10-03 16:15:50 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-10-03 16:15:50 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 1 chunks
+2025-10-03 16:15:50 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:84 | Found 1 cached embeddings, generating 0 new embeddings
+2025-10-03 16:15:50 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:99 | Successfully generated embeddings for all 1 chunks
+2025-10-03 16:15:50 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-10-03 16:15:50 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 1 chunks
+2025-10-03 16:15:50 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:84 | Found 1 cached embeddings, generating 0 new embeddings
+2025-10-03 16:15:50 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:99 | Successfully generated embeddings for all 1 chunks
+2025-10-03 16:15:50 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-10-03 16:15:50 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 1 chunks
+2025-10-03 16:15:50 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:84 | Found 1 cached embeddings, generating 0 new embeddings
+2025-10-03 16:15:50 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:99 | Successfully generated embeddings for all 1 chunks
+2025-10-03 16:15:50 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-10-03 16:15:50 | WARNING | techdocrag.retrieval.vector_store:_add_to_faiss:313 | Not enough vectors to train IVF index
+2025-10-03 16:15:50 | INFO | techdocrag.retrieval.vector_store:add_documents_batch:194 | Successfully added 4 vectors to faiss
+2025-10-03 16:15:50 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.add_documents_batch::vector_store_batch_add
+2025-10-03 16:15:50 | INFO | techdocrag.retrieval.keyword_searcher:add_documents_batch:95 | Indexing 2 documents for keyword search
+2025-10-03 16:15:50 | INFO | techdocrag.retrieval.keyword_searcher:add_documents_batch:107 | Indexed 2 documents. Total: 4
+2025-10-03 16:15:50 | INFO | techdocrag.retrieval.hybrid_retriever:add_documents_batch:141 | Added 2 documents to retrieval indexes
+2025-10-03 16:15:50 | INFO | techdocrag.retrieval.hybrid_retriever:retrieve:80 | Hybrid retrieval for query: software engineer experience...
+2025-10-03 16:15:50 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 16:15:50 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 16:15:50 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 16:15:50 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.search::keyword_search
+2025-10-03 16:15:50 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.search::keyword_search
+2025-10-03 16:15:50 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.search::keyword_search
+2025-10-03 16:15:50 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.result_fusion.fuse_results::result_fusion
+2025-10-03 16:15:50 | INFO | techdocrag.retrieval.hybrid_retriever:retrieve:109 | Retrieved 4 results (semantic: 4, keyword: 1)
+2025-10-03 16:15:50 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.hybrid_retriever.retrieve::hybrid_retrieval
+2025-10-03 16:15:50 | INFO | techdocrag.retrieval.vector_store:__init__:56 | VectorStore initialized with faiss backend
+2025-10-03 16:15:50 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 16:15:50 | INFO | techdocrag.retrieval.result_fusion:__init__:54 | ResultFusion initialized with algorithm: rrf
+2025-10-03 16:15:50 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 16:15:50 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 16:15:50 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 16:15:50 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 16:15:50 | INFO | techdocrag.retrieval.hybrid_retriever:__init__:53 | HybridRetriever initialized with semantic and keyword search
+2025-10-03 16:15:50 | INFO | techdocrag.reasoning.calculation_engine:__init__:62 | CalculationEngine initialized
+2025-10-03 16:15:50 | INFO | techdocrag.reasoning.confidence_calculator:__init__:70 | ConfidenceCalculator initialized
+2025-10-03 16:15:51 | ERROR | techdocrag.reasoning.reasoning_engine:_initialize_llm_client:82 | Failed to initialize LLM client: 'LLMConfig' object has no attribute 'openai'
+2025-10-03 16:15:51 | INFO | techdocrag.reasoning.reasoning_engine:__init__:67 | ReasoningEngine initialized with rule-based and LLM capabilities
+2025-10-03 16:15:51 | INFO | techdocrag.reasoning.confidence_calculator:__init__:70 | ConfidenceCalculator initialized
+2025-10-03 16:15:51 | INFO | techdocrag.core.query_engine:__init__:53 | QueryEngine initialized with hybrid retrieval and reasoning
+2025-10-03 16:15:51 | INFO | techdocrag.core.query_engine:query:83 | Processing query: What is the total amount on the invoice?...
+2025-10-03 16:15:51 | INFO | techdocrag.utils.logging:log_document_access:99 | Document access
+2025-10-03 16:15:51 | INFO | techdocrag.retrieval.hybrid_retriever:retrieve:80 | Hybrid retrieval for query: What is the total amount on the invoice?...
+2025-10-03 16:15:51 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 16:15:51 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 16:15:51 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 16:15:51 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 16:15:51 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 16:15:51 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 16:15:51 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 16:15:51 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 16:15:51 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.search::keyword_search
+2025-10-03 16:15:51 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.search::keyword_search
+2025-10-03 16:15:51 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.search::keyword_search
+2025-10-03 16:15:51 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.search::keyword_search
+2025-10-03 16:15:51 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.result_fusion.fuse_results::result_fusion
+2025-10-03 16:15:51 | INFO | techdocrag.retrieval.hybrid_retriever:retrieve:109 | Retrieved 0 results (semantic: 0, keyword: 0)
+2025-10-03 16:15:51 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.hybrid_retriever.retrieve::hybrid_retrieval
+2025-10-03 16:15:51 | INFO | techdocrag.core.query_engine:query:105 | Retrieved 0 relevant passages
+2025-10-03 16:15:51 | ERROR | techdocrag.core.query_engine:_execute_reasoning_chain:265 | Reasoning chain execution failed: 'ReasoningEngine' object has no attribute 'synthesize_information'
+2025-10-03 16:15:51 | ERROR | techdocrag.core.query_engine:query:148 | Query processing failed: Reasoning failed: 'ReasoningEngine' object has no attribute 'synthesize_information'
+2025-10-03 16:15:51 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.core.query_engine.query::query_processing
+2025-10-03 16:16:54 | INFO | techdocrag.processing.text_processor:__init__:60 | TextProcessor initialized
+2025-10-03 16:16:54 | ERROR | techdocrag.processing.text_processor:chunk_text:489 | Error in chunk_text: OTHER
+2025-10-03 16:16:55 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 16:16:55 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 16:16:55 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 16:16:55 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 16:16:55 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 3 chunks
+2025-10-03 16:16:55 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:84 | Found 3 cached embeddings, generating 0 new embeddings
+2025-10-03 16:16:55 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:99 | Successfully generated embeddings for all 3 chunks
+2025-10-03 16:16:55 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-10-03 16:16:55 | INFO | techdocrag.retrieval.vector_store:__init__:56 | VectorStore initialized with faiss backend
+2025-10-03 16:16:55 | INFO | techdocrag.retrieval.vector_store:add_chunks:203 | Adding 2 chunks to vector store
+2025-10-03 16:16:55 | WARNING | techdocrag.retrieval.vector_store:_add_to_faiss:313 | Not enough vectors to train IVF index
+2025-10-03 16:16:55 | INFO | techdocrag.retrieval.vector_store:add_chunks:237 | Successfully added 2 chunks to faiss
+2025-10-03 16:16:55 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 16:16:55 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 16:16:55 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 16:16:55 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 16:16:55 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 16:16:55 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 16:16:55 | INFO | techdocrag.retrieval.keyword_searcher:add_documents_batch:95 | Indexing 1 documents for keyword search
+2025-10-03 16:16:55 | INFO | techdocrag.retrieval.keyword_searcher:add_documents_batch:107 | Indexed 1 documents. Total: 2
+2025-10-03 16:16:55 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.add_document::keyword_indexing
+2025-10-03 16:16:55 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.search::keyword_search
+2025-10-03 16:16:55 | INFO | techdocrag.retrieval.vector_store:__init__:56 | VectorStore initialized with faiss backend
+2025-10-03 16:16:55 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 16:16:55 | INFO | techdocrag.retrieval.result_fusion:__init__:54 | ResultFusion initialized with algorithm: rrf
+2025-10-03 16:16:55 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 16:16:55 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 16:16:55 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 16:16:55 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 16:16:55 | INFO | techdocrag.retrieval.hybrid_retriever:__init__:53 | HybridRetriever initialized with semantic and keyword search
+2025-10-03 16:16:55 | INFO | techdocrag.retrieval.vector_store:add_documents_batch:172 | Adding 2 documents to vector store
+2025-10-03 16:16:55 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 16:16:55 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 16:16:55 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 16:16:55 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 16:16:55 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 1 chunks
+2025-10-03 16:16:55 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:84 | Found 1 cached embeddings, generating 0 new embeddings
+2025-10-03 16:16:55 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:99 | Successfully generated embeddings for all 1 chunks
+2025-10-03 16:16:55 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-10-03 16:16:55 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 1 chunks
+2025-10-03 16:16:55 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:84 | Found 1 cached embeddings, generating 0 new embeddings
+2025-10-03 16:16:55 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:99 | Successfully generated embeddings for all 1 chunks
+2025-10-03 16:16:55 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-10-03 16:16:55 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 1 chunks
+2025-10-03 16:16:55 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:84 | Found 1 cached embeddings, generating 0 new embeddings
+2025-10-03 16:16:55 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:99 | Successfully generated embeddings for all 1 chunks
+2025-10-03 16:16:55 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-10-03 16:16:55 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 1 chunks
+2025-10-03 16:16:55 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:84 | Found 1 cached embeddings, generating 0 new embeddings
+2025-10-03 16:16:55 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:99 | Successfully generated embeddings for all 1 chunks
+2025-10-03 16:16:55 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-10-03 16:16:55 | WARNING | techdocrag.retrieval.vector_store:_add_to_faiss:313 | Not enough vectors to train IVF index
+2025-10-03 16:16:55 | INFO | techdocrag.retrieval.vector_store:add_documents_batch:194 | Successfully added 4 vectors to faiss
+2025-10-03 16:16:55 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.add_documents_batch::vector_store_batch_add
+2025-10-03 16:16:55 | INFO | techdocrag.retrieval.keyword_searcher:add_documents_batch:95 | Indexing 2 documents for keyword search
+2025-10-03 16:16:55 | INFO | techdocrag.retrieval.keyword_searcher:add_documents_batch:107 | Indexed 2 documents. Total: 4
+2025-10-03 16:16:55 | INFO | techdocrag.retrieval.hybrid_retriever:add_documents_batch:141 | Added 2 documents to retrieval indexes
+2025-10-03 16:16:55 | INFO | techdocrag.retrieval.hybrid_retriever:retrieve:80 | Hybrid retrieval for query: software engineer experience...
+2025-10-03 16:16:55 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 16:16:55 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 16:16:55 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 16:16:55 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.search::keyword_search
+2025-10-03 16:16:55 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.search::keyword_search
+2025-10-03 16:16:55 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.search::keyword_search
+2025-10-03 16:16:55 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.result_fusion.fuse_results::result_fusion
+2025-10-03 16:16:55 | INFO | techdocrag.retrieval.hybrid_retriever:retrieve:109 | Retrieved 4 results (semantic: 4, keyword: 1)
+2025-10-03 16:16:55 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.hybrid_retriever.retrieve::hybrid_retrieval
+2025-10-03 16:16:55 | INFO | techdocrag.retrieval.vector_store:__init__:56 | VectorStore initialized with faiss backend
+2025-10-03 16:16:55 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 16:16:55 | INFO | techdocrag.retrieval.result_fusion:__init__:54 | ResultFusion initialized with algorithm: rrf
+2025-10-03 16:16:55 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 16:16:55 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 16:16:55 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 16:16:55 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 16:16:55 | INFO | techdocrag.retrieval.hybrid_retriever:__init__:53 | HybridRetriever initialized with semantic and keyword search
+2025-10-03 16:16:55 | INFO | techdocrag.reasoning.calculation_engine:__init__:62 | CalculationEngine initialized
+2025-10-03 16:16:55 | INFO | techdocrag.reasoning.confidence_calculator:__init__:70 | ConfidenceCalculator initialized
+2025-10-03 16:16:56 | ERROR | techdocrag.reasoning.reasoning_engine:_initialize_llm_client:82 | Failed to initialize LLM client: 'LLMConfig' object has no attribute 'openai'
+2025-10-03 16:16:56 | INFO | techdocrag.reasoning.reasoning_engine:__init__:67 | ReasoningEngine initialized with rule-based and LLM capabilities
+2025-10-03 16:16:56 | INFO | techdocrag.reasoning.confidence_calculator:__init__:70 | ConfidenceCalculator initialized
+2025-10-03 16:16:56 | INFO | techdocrag.core.query_engine:__init__:53 | QueryEngine initialized with hybrid retrieval and reasoning
+2025-10-03 16:16:56 | INFO | techdocrag.core.query_engine:query:83 | Processing query: What is the total amount on the invoice?...
+2025-10-03 16:16:56 | INFO | techdocrag.utils.logging:log_document_access:99 | Document access
+2025-10-03 16:16:56 | INFO | techdocrag.retrieval.hybrid_retriever:retrieve:80 | Hybrid retrieval for query: What is the total amount on the invoice?...
+2025-10-03 16:16:56 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 16:16:56 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 16:16:56 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 16:16:56 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 16:16:56 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 16:16:56 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 16:16:56 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 16:16:56 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 16:16:56 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.search::keyword_search
+2025-10-03 16:16:56 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.search::keyword_search
+2025-10-03 16:16:56 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.search::keyword_search
+2025-10-03 16:16:56 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.search::keyword_search
+2025-10-03 16:16:56 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.result_fusion.fuse_results::result_fusion
+2025-10-03 16:16:56 | INFO | techdocrag.retrieval.hybrid_retriever:retrieve:109 | Retrieved 0 results (semantic: 0, keyword: 0)
+2025-10-03 16:16:56 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.hybrid_retriever.retrieve::hybrid_retrieval
+2025-10-03 16:16:56 | INFO | techdocrag.core.query_engine:query:105 | Retrieved 0 relevant passages
+2025-10-03 16:16:56 | ERROR | techdocrag.core.query_engine:_execute_reasoning_chain:265 | Reasoning chain execution failed: 'ReasoningEngine' object has no attribute 'synthesize_information'
+2025-10-03 16:16:56 | ERROR | techdocrag.core.query_engine:query:148 | Query processing failed: Reasoning failed: 'ReasoningEngine' object has no attribute 'synthesize_information'
+2025-10-03 16:16:56 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.core.query_engine.query::query_processing
+2025-10-03 16:17:35 | INFO | techdocrag.processing.text_processor:__init__:60 | TextProcessor initialized
+2025-10-03 16:17:35 | ERROR | techdocrag.processing.text_processor:chunk_text:489 | Error in chunk_text: OTHER
+2025-10-03 16:17:36 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 16:17:36 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 16:17:36 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 16:17:36 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 16:17:36 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 3 chunks
+2025-10-03 16:17:36 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:84 | Found 3 cached embeddings, generating 0 new embeddings
+2025-10-03 16:17:36 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:99 | Successfully generated embeddings for all 3 chunks
+2025-10-03 16:17:36 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-10-03 16:17:36 | INFO | techdocrag.retrieval.vector_store:__init__:56 | VectorStore initialized with faiss backend
+2025-10-03 16:17:36 | INFO | techdocrag.retrieval.vector_store:add_chunks:203 | Adding 2 chunks to vector store
+2025-10-03 16:17:36 | WARNING | techdocrag.retrieval.vector_store:_add_to_faiss:313 | Not enough vectors to train IVF index
+2025-10-03 16:17:36 | INFO | techdocrag.retrieval.vector_store:add_chunks:237 | Successfully added 2 chunks to faiss
+2025-10-03 16:17:36 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 16:17:36 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 16:17:36 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 16:17:36 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 16:17:36 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 16:17:36 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 16:17:36 | INFO | techdocrag.retrieval.keyword_searcher:add_documents_batch:95 | Indexing 1 documents for keyword search
+2025-10-03 16:17:36 | INFO | techdocrag.retrieval.keyword_searcher:add_documents_batch:107 | Indexed 1 documents. Total: 2
+2025-10-03 16:17:36 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.add_document::keyword_indexing
+2025-10-03 16:17:36 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.search::keyword_search
+2025-10-03 16:17:36 | INFO | techdocrag.retrieval.vector_store:__init__:56 | VectorStore initialized with faiss backend
+2025-10-03 16:17:36 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 16:17:36 | INFO | techdocrag.retrieval.result_fusion:__init__:54 | ResultFusion initialized with algorithm: rrf
+2025-10-03 16:17:36 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 16:17:36 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 16:17:36 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 16:17:36 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 16:17:36 | INFO | techdocrag.retrieval.hybrid_retriever:__init__:53 | HybridRetriever initialized with semantic and keyword search
+2025-10-03 16:17:36 | INFO | techdocrag.retrieval.vector_store:add_documents_batch:172 | Adding 2 documents to vector store
+2025-10-03 16:17:36 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 16:17:36 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 16:17:36 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 16:17:36 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 16:17:36 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 1 chunks
+2025-10-03 16:17:36 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:84 | Found 1 cached embeddings, generating 0 new embeddings
+2025-10-03 16:17:36 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:99 | Successfully generated embeddings for all 1 chunks
+2025-10-03 16:17:36 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-10-03 16:17:36 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 1 chunks
+2025-10-03 16:17:36 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:84 | Found 1 cached embeddings, generating 0 new embeddings
+2025-10-03 16:17:36 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:99 | Successfully generated embeddings for all 1 chunks
+2025-10-03 16:17:36 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-10-03 16:17:36 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 1 chunks
+2025-10-03 16:17:36 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:84 | Found 1 cached embeddings, generating 0 new embeddings
+2025-10-03 16:17:36 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:99 | Successfully generated embeddings for all 1 chunks
+2025-10-03 16:17:36 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-10-03 16:17:36 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 1 chunks
+2025-10-03 16:17:36 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:84 | Found 1 cached embeddings, generating 0 new embeddings
+2025-10-03 16:17:36 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:99 | Successfully generated embeddings for all 1 chunks
+2025-10-03 16:17:36 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-10-03 16:17:36 | WARNING | techdocrag.retrieval.vector_store:_add_to_faiss:313 | Not enough vectors to train IVF index
+2025-10-03 16:17:36 | INFO | techdocrag.retrieval.vector_store:add_documents_batch:194 | Successfully added 4 vectors to faiss
+2025-10-03 16:17:36 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.add_documents_batch::vector_store_batch_add
+2025-10-03 16:17:36 | INFO | techdocrag.retrieval.keyword_searcher:add_documents_batch:95 | Indexing 2 documents for keyword search
+2025-10-03 16:17:36 | INFO | techdocrag.retrieval.keyword_searcher:add_documents_batch:107 | Indexed 2 documents. Total: 4
+2025-10-03 16:17:36 | INFO | techdocrag.retrieval.hybrid_retriever:add_documents_batch:141 | Added 2 documents to retrieval indexes
+2025-10-03 16:17:36 | INFO | techdocrag.retrieval.hybrid_retriever:retrieve:80 | Hybrid retrieval for query: software engineer experience...
+2025-10-03 16:17:36 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 16:17:36 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 16:17:36 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 16:17:36 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.search::keyword_search
+2025-10-03 16:17:36 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.search::keyword_search
+2025-10-03 16:17:36 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.search::keyword_search
+2025-10-03 16:17:36 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.result_fusion.fuse_results::result_fusion
+2025-10-03 16:17:36 | INFO | techdocrag.retrieval.hybrid_retriever:retrieve:109 | Retrieved 4 results (semantic: 4, keyword: 1)
+2025-10-03 16:17:36 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.hybrid_retriever.retrieve::hybrid_retrieval
+2025-10-03 16:17:36 | INFO | techdocrag.retrieval.vector_store:__init__:56 | VectorStore initialized with faiss backend
+2025-10-03 16:17:36 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 16:17:36 | INFO | techdocrag.retrieval.result_fusion:__init__:54 | ResultFusion initialized with algorithm: rrf
+2025-10-03 16:17:36 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 16:17:36 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 16:17:36 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 16:17:36 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 16:17:36 | INFO | techdocrag.retrieval.hybrid_retriever:__init__:53 | HybridRetriever initialized with semantic and keyword search
+2025-10-03 16:17:36 | INFO | techdocrag.reasoning.calculation_engine:__init__:62 | CalculationEngine initialized
+2025-10-03 16:17:36 | INFO | techdocrag.reasoning.confidence_calculator:__init__:70 | ConfidenceCalculator initialized
+2025-10-03 16:17:37 | ERROR | techdocrag.reasoning.reasoning_engine:_initialize_llm_client:82 | Failed to initialize LLM client: 'LLMConfig' object has no attribute 'openai'
+2025-10-03 16:17:37 | INFO | techdocrag.reasoning.reasoning_engine:__init__:67 | ReasoningEngine initialized with rule-based and LLM capabilities
+2025-10-03 16:17:37 | INFO | techdocrag.reasoning.confidence_calculator:__init__:70 | ConfidenceCalculator initialized
+2025-10-03 16:17:37 | INFO | techdocrag.core.query_engine:__init__:53 | QueryEngine initialized with hybrid retrieval and reasoning
+2025-10-03 16:17:37 | INFO | techdocrag.core.query_engine:query:83 | Processing query: What is the total amount on the invoice?...
+2025-10-03 16:17:37 | INFO | techdocrag.utils.logging:log_document_access:99 | Document access
+2025-10-03 16:17:37 | INFO | techdocrag.retrieval.hybrid_retriever:retrieve:80 | Hybrid retrieval for query: What is the total amount on the invoice?...
+2025-10-03 16:17:37 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 16:17:37 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 16:17:37 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 16:17:37 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 16:17:37 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 16:17:37 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 16:17:37 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 16:17:37 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 16:17:37 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.search::keyword_search
+2025-10-03 16:17:37 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.search::keyword_search
+2025-10-03 16:17:37 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.search::keyword_search
+2025-10-03 16:17:37 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.search::keyword_search
+2025-10-03 16:17:37 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.result_fusion.fuse_results::result_fusion
+2025-10-03 16:17:37 | INFO | techdocrag.retrieval.hybrid_retriever:retrieve:109 | Retrieved 0 results (semantic: 0, keyword: 0)
+2025-10-03 16:17:37 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.hybrid_retriever.retrieve::hybrid_retrieval
+2025-10-03 16:17:37 | INFO | techdocrag.core.query_engine:query:105 | Retrieved 0 relevant passages
+2025-10-03 16:17:37 | ERROR | techdocrag.core.query_engine:_execute_reasoning_chain:265 | Reasoning chain execution failed: 'ReasoningEngine' object has no attribute 'synthesize_information'
+2025-10-03 16:17:37 | ERROR | techdocrag.core.query_engine:query:148 | Query processing failed: Reasoning failed: 'ReasoningEngine' object has no attribute 'synthesize_information'
+2025-10-03 16:17:37 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.core.query_engine.query::query_processing
+2025-10-03 16:20:53 | INFO | techdocrag.processing.text_processor:__init__:60 | TextProcessor initialized
+2025-10-03 16:20:53 | ERROR | techdocrag.processing.text_processor:chunk_text:489 | Error in chunk_text: OTHER
+2025-10-03 16:20:54 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 16:20:54 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 16:20:54 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 16:20:54 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 16:20:54 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 3 chunks
+2025-10-03 16:20:54 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:84 | Found 3 cached embeddings, generating 0 new embeddings
+2025-10-03 16:20:54 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:99 | Successfully generated embeddings for all 3 chunks
+2025-10-03 16:20:54 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-10-03 16:20:54 | INFO | techdocrag.retrieval.vector_store:__init__:56 | VectorStore initialized with faiss backend
+2025-10-03 16:20:54 | INFO | techdocrag.retrieval.vector_store:add_chunks:203 | Adding 2 chunks to vector store
+2025-10-03 16:20:54 | WARNING | techdocrag.retrieval.vector_store:_add_to_faiss:313 | Not enough vectors to train IVF index
+2025-10-03 16:20:54 | INFO | techdocrag.retrieval.vector_store:add_chunks:237 | Successfully added 2 chunks to faiss
+2025-10-03 16:20:54 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 16:20:54 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 16:20:54 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 16:20:54 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 16:20:54 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 16:20:54 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 16:20:54 | INFO | techdocrag.retrieval.keyword_searcher:add_documents_batch:95 | Indexing 1 documents for keyword search
+2025-10-03 16:20:54 | INFO | techdocrag.retrieval.keyword_searcher:add_documents_batch:107 | Indexed 1 documents. Total: 2
+2025-10-03 16:20:54 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.add_document::keyword_indexing
+2025-10-03 16:20:54 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.search::keyword_search
+2025-10-03 16:20:54 | INFO | techdocrag.retrieval.vector_store:__init__:56 | VectorStore initialized with faiss backend
+2025-10-03 16:20:54 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 16:20:54 | INFO | techdocrag.retrieval.result_fusion:__init__:54 | ResultFusion initialized with algorithm: rrf
+2025-10-03 16:20:54 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 16:20:54 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 16:20:54 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 16:20:54 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 16:20:54 | INFO | techdocrag.retrieval.hybrid_retriever:__init__:53 | HybridRetriever initialized with semantic and keyword search
+2025-10-03 16:20:54 | INFO | techdocrag.retrieval.vector_store:add_documents_batch:172 | Adding 2 documents to vector store
+2025-10-03 16:20:54 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 16:20:54 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 16:20:54 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 16:20:54 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 16:20:54 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 1 chunks
+2025-10-03 16:20:54 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:84 | Found 1 cached embeddings, generating 0 new embeddings
+2025-10-03 16:20:54 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:99 | Successfully generated embeddings for all 1 chunks
+2025-10-03 16:20:54 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-10-03 16:20:54 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 1 chunks
+2025-10-03 16:20:54 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:84 | Found 1 cached embeddings, generating 0 new embeddings
+2025-10-03 16:20:54 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:99 | Successfully generated embeddings for all 1 chunks
+2025-10-03 16:20:54 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-10-03 16:20:54 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 1 chunks
+2025-10-03 16:20:54 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:84 | Found 1 cached embeddings, generating 0 new embeddings
+2025-10-03 16:20:54 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:99 | Successfully generated embeddings for all 1 chunks
+2025-10-03 16:20:54 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-10-03 16:20:54 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:62 | Generating embeddings for 1 chunks
+2025-10-03 16:20:54 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:84 | Found 1 cached embeddings, generating 0 new embeddings
+2025-10-03 16:20:54 | INFO | techdocrag.processing.embedding_generator:generate_embeddings:99 | Successfully generated embeddings for all 1 chunks
+2025-10-03 16:20:54 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.processing.embedding_generator.generate_embeddings::embedding_generation
+2025-10-03 16:20:54 | WARNING | techdocrag.retrieval.vector_store:_add_to_faiss:313 | Not enough vectors to train IVF index
+2025-10-03 16:20:54 | INFO | techdocrag.retrieval.vector_store:add_documents_batch:194 | Successfully added 4 vectors to faiss
+2025-10-03 16:20:54 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.add_documents_batch::vector_store_batch_add
+2025-10-03 16:20:54 | INFO | techdocrag.retrieval.keyword_searcher:add_documents_batch:95 | Indexing 2 documents for keyword search
+2025-10-03 16:20:54 | INFO | techdocrag.retrieval.keyword_searcher:add_documents_batch:107 | Indexed 2 documents. Total: 4
+2025-10-03 16:20:54 | INFO | techdocrag.retrieval.hybrid_retriever:add_documents_batch:141 | Added 2 documents to retrieval indexes
+2025-10-03 16:20:54 | INFO | techdocrag.retrieval.hybrid_retriever:retrieve:80 | Hybrid retrieval for query: software engineer experience...
+2025-10-03 16:20:54 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 16:20:54 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 16:20:54 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 16:20:54 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.search::keyword_search
+2025-10-03 16:20:54 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.search::keyword_search
+2025-10-03 16:20:54 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.search::keyword_search
+2025-10-03 16:20:54 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.result_fusion.fuse_results::result_fusion
+2025-10-03 16:20:54 | INFO | techdocrag.retrieval.hybrid_retriever:retrieve:109 | Retrieved 4 results (semantic: 4, keyword: 1)
+2025-10-03 16:20:54 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.hybrid_retriever.retrieve::hybrid_retrieval
+2025-10-03 16:20:54 | INFO | techdocrag.retrieval.vector_store:__init__:56 | VectorStore initialized with faiss backend
+2025-10-03 16:20:54 | INFO | techdocrag.retrieval.keyword_searcher:__init__:63 | KeywordSearcher initialized with BM25 algorithm
+2025-10-03 16:20:54 | INFO | techdocrag.retrieval.result_fusion:__init__:54 | ResultFusion initialized with algorithm: rrf
+2025-10-03 16:20:54 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 16:20:54 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 16:20:54 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 16:20:54 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 16:20:54 | INFO | techdocrag.retrieval.hybrid_retriever:__init__:53 | HybridRetriever initialized with semantic and keyword search
+2025-10-03 16:20:54 | INFO | techdocrag.reasoning.calculation_engine:__init__:62 | CalculationEngine initialized
+2025-10-03 16:20:54 | INFO | techdocrag.reasoning.confidence_calculator:__init__:70 | ConfidenceCalculator initialized
+2025-10-03 16:20:55 | ERROR | techdocrag.reasoning.reasoning_engine:_initialize_llm_client:82 | Failed to initialize LLM client: 'LLMConfig' object has no attribute 'openai'
+2025-10-03 16:20:55 | INFO | techdocrag.reasoning.reasoning_engine:__init__:67 | ReasoningEngine initialized with rule-based and LLM capabilities
+2025-10-03 16:20:55 | INFO | techdocrag.reasoning.confidence_calculator:__init__:70 | ConfidenceCalculator initialized
+2025-10-03 16:20:55 | INFO | techdocrag.core.query_engine:__init__:53 | QueryEngine initialized with hybrid retrieval and reasoning
+2025-10-03 16:20:55 | INFO | techdocrag.core.query_engine:query:83 | Processing query: What is the total amount on the invoice?...
+2025-10-03 16:20:55 | INFO | techdocrag.utils.logging:log_document_access:99 | Document access
+2025-10-03 16:20:55 | INFO | techdocrag.retrieval.hybrid_retriever:retrieve:80 | Hybrid retrieval for query: What is the total amount on the invoice?...
+2025-10-03 16:20:55 | WARNING | techdocrag.processing.embedding_generator:_initialize_model:283 | sentence-transformers not available: No module named 'sklearn.utils'. Using mock embeddings for testing.
+2025-10-03 16:20:55 | INFO | techdocrag.processing.embedding_generator:_initialize_model:299 | Embedding model initialized: all-MiniLM-L6-v2
+2025-10-03 16:20:55 | INFO | techdocrag.processing.embedding_generator:_setup_cache:315 | Embedding cache directory: cache\embeddings\sentence-transformers_all-MiniLM-L6-v2
+2025-10-03 16:20:55 | INFO | techdocrag.processing.embedding_generator:__init__:46 | EmbeddingGenerator initialized with sentence-transformers:all-MiniLM-L6-v2
+2025-10-03 16:20:55 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 16:20:55 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 16:20:55 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 16:20:55 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.vector_store.search::vector_search
+2025-10-03 16:20:55 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.search::keyword_search
+2025-10-03 16:20:55 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.search::keyword_search
+2025-10-03 16:20:55 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.search::keyword_search
+2025-10-03 16:20:55 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.keyword_searcher.search::keyword_search
+2025-10-03 16:20:55 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.result_fusion.fuse_results::result_fusion
+2025-10-03 16:20:55 | INFO | techdocrag.retrieval.hybrid_retriever:retrieve:109 | Retrieved 0 results (semantic: 0, keyword: 0)
+2025-10-03 16:20:55 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.retrieval.hybrid_retriever.retrieve::hybrid_retrieval
+2025-10-03 16:20:55 | INFO | techdocrag.core.query_engine:query:105 | Retrieved 0 relevant passages
+2025-10-03 16:20:55 | ERROR | techdocrag.core.query_engine:_execute_reasoning_chain:265 | Reasoning chain execution failed: 'ReasoningEngine' object has no attribute 'synthesize_information'
+2025-10-03 16:20:55 | ERROR | techdocrag.core.query_engine:query:148 | Query processing failed: Reasoning failed: 'ReasoningEngine' object has no attribute 'synthesize_information'
+2025-10-03 16:20:55 | INFO | techdocrag.utils.logging:__exit__:58 | Operation completed: techdocrag.core.query_engine.query::query_processing
