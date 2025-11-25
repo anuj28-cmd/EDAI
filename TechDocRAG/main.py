@@ -9,6 +9,7 @@ Core Features Included:
 ✅ Configuration Management  
 ✅ Hybrid Retrieval System (Semantic + Keyword + Fusion)
 ✅ Document Processing Pipeline
+✅ Gemini LLM-Powered Natural Language Answers
 ✅ Smart Answer Generation with Confidence Scoring
 ✅ System Health Monitoring & Statistics
 ✅ Multiple Input Methods (Text, Files, Document Objects)
@@ -16,7 +17,6 @@ Core Features Included:
 ✅ Interactive Q&A Interface
 ✅ Performance Tracking & Error Handling
 ✅ Custom Document Support
-❌ Sample Invoice Data (Removed as requested)
 
 Author: EDAI Team
 Version: 1.0.0
@@ -28,6 +28,11 @@ import sys
 from pathlib import Path
 from typing import List, Dict, Any, Optional, Union
 import logging
+import os
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
 from datetime import datetime
 
 # Add project to path
@@ -36,6 +41,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from techdocrag.core.config import Config
 from techdocrag.core.types import Document, DocumentResult, DocumentType, ProcessingMetrics, DocumentChunk
 from techdocrag.core.document_processor import DocumentProcessor
+from techdocrag.core.query_engine import QueryEngine
 from techdocrag.retrieval.hybrid_retriever import HybridRetriever
 from techdocrag.reasoning.reasoning_engine import ReasoningEngine
 from techdocrag.utils.logging import get_logger
@@ -71,6 +77,7 @@ class CompleteTechDocRAG:
         self.document_processor = None
         self.hybrid_retriever = None  
         self.reasoning_engine = None
+        self.query_engine = None  # LLM-powered query engine with answer synthesis
         
         # System statistics and health monitoring
         self.stats = {
@@ -117,6 +124,14 @@ class CompleteTechDocRAG:
         logger.info("   🧠 Initializing ReasoningEngine...")
         self.reasoning_engine = ReasoningEngine(self.config)
         
+        # 4. Query Engine with LLM-powered Answer Synthesis
+        logger.info("   ✨ Initializing QueryEngine with Gemini LLM...")
+        self.query_engine = QueryEngine(self.config)
+        if self.config.llm.enable_synthesis and self.query_engine.gemini_client:
+            logger.info("   ✅ Gemini LLM answer synthesis enabled")
+        else:
+            logger.info("   ⚠️  LLM synthesis disabled - using template mode")
+        
         logger.info("   ✅ All components initialized successfully")
 
     async def _validate_system(self):
@@ -124,7 +139,8 @@ class CompleteTechDocRAG:
         components = {
             'DocumentProcessor': self.document_processor,
             'HybridRetriever': self.hybrid_retriever, 
-            'ReasoningEngine': self.reasoning_engine
+            'ReasoningEngine': self.reasoning_engine,
+            'QueryEngine': self.query_engine
         }
         
         for name, component in components.items():
@@ -270,7 +286,7 @@ class CompleteTechDocRAG:
 
     async def ask_question(self, question: str, context: Optional[Dict] = None) -> Dict[str, Any]:
         """
-        Answer a question using the knowledge base with hybrid retrieval.
+        Answer a question using the knowledge base with Gemini LLM-powered natural language answers.
         
         Args:
             question: Question to answer
@@ -288,14 +304,47 @@ class CompleteTechDocRAG:
             # Hybrid retrieval (semantic + keyword + fusion)
             results = await self.hybrid_retriever.retrieve(question, top_k=10)
             
-            # Generate smart answer
-            answer = await self._generate_smart_answer(question, results)
+            # Convert results to chunks format for answer synthesizer
+            retrieved_chunks = []
+            for i, result in enumerate(results):
+                chunk = {
+                    'doc_id': result.get('doc_id', f'doc_{i}'),
+                    'chunk_id': result.get('chunk_id', f'chunk_{i}'),
+                    'content': result.get('content', ''),
+                    'score': result.get('score', 0.0),
+                    'metadata': result.get('metadata', {})
+                }
+                retrieved_chunks.append(chunk)
             
-            # Calculate confidence based on retrieval quality
-            confidence = min(90.0, len(results) * 9.0) if results else 0.0
-            
-            # Generate reasoning explanation
-            reasoning = f"Found {len(results)} relevant document chunks using hybrid search"
+            # Use QueryEngine's answer synthesizer for natural language answers
+            if self.query_engine and self.query_engine.answer_synthesizer:
+                # Calculate retrieval confidence
+                retrieval_confidence = min(90.0, len(results) * 9.0) if results else 0.0
+                
+                # Synthesize answer using Gemini LLM
+                response = await self.query_engine.answer_synthesizer.synthesize_answer(
+                    question=question,
+                    retrieved_chunks=retrieved_chunks,
+                    retrieval_confidence=retrieval_confidence
+                )
+                
+                # Extract answer and metadata
+                answer = response.answer
+                confidence = response.confidence.overall
+                reasoning = f"Synthesized from {len(results)} retrieved chunks using Gemini LLM"
+                
+                # Format sources
+                sources = []
+                for source in response.sources[:3]:
+                    snippet = source.text_snippet[:100] + "..." if len(source.text_snippet) > 100 else source.text_snippet
+                    sources.append(snippet)
+                
+            else:
+                # Fallback to template mode if LLM not available
+                answer = await self._generate_smart_answer(question, results)
+                confidence = min(90.0, len(results) * 9.0) if results else 0.0
+                reasoning = f"Found {len(results)} relevant document chunks using hybrid search (template mode)"
+                sources = [r.get('content', '')[:100] + "..." for r in results[:3]]
             
             # Calculate response time
             response_time = (datetime.now() - start_time).total_seconds()
@@ -315,7 +364,7 @@ class CompleteTechDocRAG:
             return {
                 'answer': answer,
                 'confidence': confidence,
-                'sources': [r.get('content', '')[:100] + "..." for r in results[:3]],
+                'sources': sources,
                 'reasoning': reasoning,
                 'response_time': response_time,
                 'retrieval_count': len(results)
@@ -710,6 +759,177 @@ async def demo_file_processing():
     # Interactive Q&A
     await system.interactive_qa()
 
+async def demo_multi_document_qa():
+    """Interactive multi-document Q&A with user-provided documents."""
+    print("=" * 80)
+    print("📚 MULTI-DOCUMENT QUESTION ANSWERING")
+    print("=" * 80)
+    print()
+    
+    # Initialize system
+    print("[1] Initializing TechDocRAG system...")
+    system = CompleteTechDocRAG()
+    await system.initialize()
+    print("    ✓ System ready!")
+    print()
+    
+    # Get number of documents from user
+    print("[2] Document Collection")
+    print("-" * 80)
+    while True:
+        try:
+            num_docs = input("\n📝 How many documents do you want to add? (Max: 4): ").strip()
+            num_docs = int(num_docs)
+            if 1 <= num_docs <= 4:
+                break
+            else:
+                print("❌ Please enter a number between 1 and 4")
+        except ValueError:
+            print("❌ Please enter a valid number")
+        except (KeyboardInterrupt, EOFError):
+            print("\n\n👋 Returning to main menu...")
+            return
+    
+    print(f"\n✓ You will add {num_docs} document(s)")
+    print()
+    
+    # Collect documents from user
+    documents = []
+    doc_titles = []
+    
+    for i in range(num_docs):
+        print("=" * 80)
+        print(f"DOCUMENT {i+1} of {num_docs}")
+        print("=" * 80)
+        
+        # Get document title
+        while True:
+            doc_title = input(f"\n📄 Enter title for document {i+1}: ").strip()
+            if doc_title:
+                break
+            else:
+                print("❌ Title cannot be empty")
+        
+        doc_titles.append(doc_title)
+        
+        # Get document content
+        print(f"\n📝 Enter content for '{doc_title}'")
+        print("💡 Tip: Paste your text, then type 'END' on a new line when done")
+        print("💡 Or type line by line, then type 'END' to finish")
+        print("-" * 80)
+        
+        doc_lines = []
+        
+        while True:
+            try:
+                line = input()
+                if line.strip().upper() == "END":  # Type END to finish
+                    break
+                doc_lines.append(line)
+            except (KeyboardInterrupt, EOFError):
+                print("\n\n⚠️  Input interrupted")
+                if doc_lines:
+                    print("✓ Using content entered so far...")
+                    break
+                else:
+                    print("❌ No content entered, skipping this document")
+                    continue
+        
+        doc_content = '\n'.join(doc_lines).strip()
+        
+        if not doc_content:
+            print(f"⚠️  No content entered for '{doc_title}', skipping...")
+            continue
+        
+        documents.append((doc_content, doc_title))
+        print(f"\n✓ Document '{doc_title}' added ({len(doc_content)} characters)")
+        print()
+    
+    # Check if we have any documents
+    if not documents:
+        print("\n❌ No documents were added. Returning to main menu...")
+        return
+    
+    # Add documents to system
+    print("=" * 80)
+    print(f"[3] Processing {len(documents)} document(s)...")
+    print("-" * 80)
+    
+    for i, (content, title) in enumerate(documents, 1):
+        await system.add_custom_document(content, title)
+        print(f"    ✓ [{i}/{len(documents)}] '{title}' indexed successfully")
+    
+    print()
+    print(f"    Total: {len(documents)} document(s) loaded and ready!")
+    print()
+    
+    # Show document summary
+    print("=" * 80)
+    print("LOADED DOCUMENTS:")
+    print("=" * 80)
+    for i, title in enumerate([t for _, t in documents], 1):
+        print(f"  {i}. {title}")
+    print()
+    
+    # Interactive Q&A loop
+    print("=" * 80)
+    print("ASK YOUR QUESTIONS!")
+    print("=" * 80)
+    print()
+    print("💡 Tips:")
+    print("   • Ask specific questions about your documents")
+    print("   • Try: 'What is mentioned about...?'")
+    print("   • Try: 'Find information on...'")
+    print("   • Try: 'Compare [topic] across documents'")
+    print()
+    print("Type your questions below. Type 'quit', 'exit', or 'back' to return to main menu.")
+    print("📝 Note: System retrieves information but doesn't synthesize (LLM coming in Phase 3)")
+    print()
+    
+    question_num = 1
+    while True:
+        # Get question
+        print(f"\n[Q{question_num}] Your question: ", end="")
+        try:
+            question = input().strip()
+        except (KeyboardInterrupt, EOFError):
+            print("\n\n👋 Returning to main menu...")
+            break
+        
+        # Check for exit
+        if question.lower() in ['quit', 'exit', 'q', 'back', '']:
+            print("\n👋 Returning to main menu...")
+            break
+        
+        # Ask the system
+        print("-" * 80)
+        result = await system.ask_question(question)
+        
+        # Display results
+        print(f"\n📝 Answer:")
+        answer_text = result['answer']
+        if len(answer_text) > 500:
+            print(f"{answer_text[:500]}...")
+            print(f"\n   ... (truncated, showing first 500 characters)")
+        else:
+            print(answer_text)
+        
+        print()
+        print(f"📊 Confidence: {result['confidence']:.1f}%")
+        print(f"📚 Sources: {result['retrieval_count']} documents")
+        print(f"⚡ Response time: {result['response_time']:.2f}s")
+        print("-" * 80)
+        
+        question_num += 1
+    
+    print()
+    print("=" * 80)
+    print("SESSION COMPLETE")
+    print("=" * 80)
+    print(f"\nTotal questions asked: {question_num - 1}")
+    print("\n✅ Multi-document retrieval working!")
+    print("⏳ Natural language synthesis coming in Phase 3 (LLM integration)")
+
 async def main():
     """Main interface for Complete TechDocRAG System."""
     print("🚀 Complete TechDocRAG - Unified Document Intelligence System")
@@ -718,19 +938,22 @@ async def main():
     print()
     print("Available modes:")
     print("1. Custom Text Document Demo")
-    print("2. File Processing Demo") 
-    print("3. System Health Check")
-    print("4. Exit")
+    print("2. File Processing Demo")
+    print("3. Multi-Document Q&A (NEW!)")
+    print("4. System Health Check")
+    print("5. Exit")
     
     while True:
         try:
-            choice = input("\n🎯 Select mode (1-4): ").strip()
+            choice = input("\n🎯 Select mode (1-5): ").strip()
             
             if choice == '1':
                 await demo_custom_document()
             elif choice == '2':
                 await demo_file_processing()
             elif choice == '3':
+                await demo_multi_document_qa()
+            elif choice == '4':
                 system = CompleteTechDocRAG()
                 await system.initialize()
                 health = await system.health_check()
@@ -745,11 +968,11 @@ async def main():
                 for key, value in stats.items():
                     print(f"   {key}: {value}")
                     
-            elif choice == '4':
+            elif choice == '5':
                 print("\n👋 Thank you for using Complete TechDocRAG!")
                 break
             else:
-                print("❌ Invalid choice. Please select 1-4.")
+                print("❌ Invalid choice. Please select 1-5.")
                 
         except KeyboardInterrupt:
             print("\n\n👋 Goodbye!")

@@ -642,10 +642,11 @@ class FieldExtractor:
     def _initialize_llm(self):
         """Initialize LLM client for semantic extraction."""
         try:
-            if self.config.llm.provider == "openai" and self.config.llm.api_key:
+            if self.config.llm.provider in ["openai", "gemini", "anthropic"]:
+                logger.info(f"LLM configured: {self.config.llm.provider}")
                 return True  # LLM available
             else:
-                logger.warning("LLM not configured, using rule-based extraction only")
+                logger.info("Using rule-based extraction (LLM optional for field extraction)")
                 return None
         except Exception as e:
             logger.warning(f"Failed to initialize LLM: {str(e)}")

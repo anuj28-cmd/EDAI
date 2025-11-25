@@ -8,6 +8,7 @@ import json
 import re
 from typing import List, Dict, Any, Optional, Tuple
 from datetime import datetime
+from collections import defaultdict, Counter
 
 from ..core.types import (
     DocumentResult, DocumentChunk, QueryResponse, ConfidenceScore,
@@ -75,6 +76,10 @@ class ReasoningEngine:
             elif self.config.llm.provider.lower() == 'anthropic':
                 import anthropic
                 return anthropic.Anthropic(api_key=self.config.llm.anthropic.api_key)
+            elif self.config.llm.provider.lower() == 'gemini':
+                # Gemini is handled separately in AnswerSynthesizer/QueryEngine
+                logger.info("Gemini LLM configured (handled by AnswerSynthesizer)")
+                return None
             else:
                 logger.warning(f"Unsupported LLM provider: {self.config.llm.provider}")
                 return None
@@ -1049,7 +1054,15 @@ Response:"""
         reasoning_steps: List[ReasoningStep],
         chunks: List[Dict[str, Any]]
     ) -> Dict[str, Any]:
-        """Synthesize evidence from multiple documents."""
+        """
+        Advanced multi-document evidence synthesis with conflict detection.
+        
+        Features:
+        - Cross-document consensus analysis
+        - Conflict detection and resolution
+        - Evidence strength weighting
+        - Document reliability scoring
+        """
         
         synthesis_steps = []
         
@@ -1061,44 +1074,326 @@ Response:"""
                 doc_groups[doc_id].append(chunk)
             
             if len(doc_groups) < 2:
-                return {'success': False, 'steps': []}
+                return {'success': False, 'steps': [], 'consensus': None}
+            
+            logger.info(f"Synthesizing evidence from {len(doc_groups)} documents")
             
             # Analyze each document's contribution
             doc_analyses = {}
             for doc_id, doc_chunks in doc_groups.items():
                 doc_content = ' '.join([chunk.get('content', '') for chunk in doc_chunks])
                 
-                # Simple analysis - count relevant terms
+                # Calculate relevance score
                 query_terms = set(query.lower().split())
                 doc_terms = set(doc_content.lower().split())
-                relevance = len(query_terms.intersection(doc_terms)) / len(query_terms)
+                relevance = len(query_terms.intersection(doc_terms)) / len(query_terms) if query_terms else 0
+                
+                # Calculate document quality score
+                avg_chunk_score = sum(chunk.get('score', 0) for chunk in doc_chunks) / len(doc_chunks)
+                
+                # Extract key information for consensus analysis
+                extracted_info = self._extract_key_information(doc_content, query)
                 
                 doc_analyses[doc_id] = {
                     'relevance_score': relevance,
+                    'quality_score': avg_chunk_score,
                     'chunk_count': len(doc_chunks),
-                    'content_length': len(doc_content)
+                    'content_length': len(doc_content),
+                    'extracted_info': extracted_info
                 }
+            
+            # Perform cross-document consensus analysis
+            consensus_result = self._analyze_cross_document_consensus(doc_analyses, query)
+            
+            # Detect conflicts
+            conflicts = self._detect_information_conflicts(doc_analyses)
+            
+            # Calculate synthesis confidence based on consensus and conflicts
+            synthesis_confidence = self._calculate_synthesis_confidence(
+                consensus_result, conflicts, doc_analyses
+            )
             
             # Create synthesis step
             synthesis_steps.append(ReasoningStep(
                 step_type='multi_document_synthesis',
-                description=f'Synthesized evidence from {len(doc_groups)} documents',
-                input_data={'documents': list(doc_groups.keys())},
+                description=f'Synthesized evidence from {len(doc_groups)} documents with {consensus_result["consensus_level"]} consensus',
+                input_data={
+                    'documents': list(doc_groups.keys()),
+                    'query': query
+                },
                 output_data={
                     'document_analyses': doc_analyses,
-                    'synthesis_method': 'relevance_based_combination'
+                    'consensus_result': consensus_result,
+                    'detected_conflicts': conflicts,
+                    'synthesis_method': 'advanced_consensus_based',
+                    'evidence_strength': consensus_result.get('strength', 'moderate')
                 },
-                confidence=0.8,
+                confidence=synthesis_confidence,
                 sources=list(doc_groups.keys())
             ))
+            
+            # Add conflict resolution step if conflicts detected
+            if conflicts:
+                resolution_step = await self._resolve_conflicts(conflicts, doc_analyses, query)
+                synthesis_steps.append(resolution_step)
+            
+            logger.info(f"Multi-document synthesis completed: {consensus_result['consensus_level']} consensus, {len(conflicts)} conflicts")
             
         except Exception as e:
             logger.error(f"Multi-document synthesis failed: {str(e)}")
         
         return {
             'success': len(synthesis_steps) > 0,
-            'steps': synthesis_steps
+            'steps': synthesis_steps,
+            'consensus': consensus_result if synthesis_steps else None
         }
+    
+    def _extract_key_information(self, content: str, query: str) -> Dict[str, Any]:
+        """Extract key information from document content relevant to query."""
+        extracted = {
+            'numbers': [],
+            'dates': [],
+            'entities': [],
+            'key_terms': []
+        }
+        
+        # Extract numbers (including currency)
+        number_pattern = r'[₹$€£¥]\s*[\d,]+\.?\d*|\d+\.?\d*'
+        extracted['numbers'] = re.findall(number_pattern, content)
+        
+        # Extract dates
+        date_pattern = r'\d{1,2}[-/]\d{1,2}[-/]\d{2,4}|\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{2,4}'
+        extracted['dates'] = re.findall(date_pattern, content, re.IGNORECASE)
+        
+        # Extract capitalized terms (potential entities)
+        entity_pattern = r'\b[A-Z][a-z]+(?:\s+[A-Z][a-z]+)*\b'
+        extracted['entities'] = re.findall(entity_pattern, content)[:10]  # Limit to top 10
+        
+        # Extract query-relevant terms
+        query_words = query.lower().split()
+        for word in query_words:
+            if len(word) > 3 and word in content.lower():
+                extracted['key_terms'].append(word)
+        
+        return extracted
+    
+    def _analyze_cross_document_consensus(
+        self,
+        doc_analyses: Dict[str, Dict],
+        query: str
+    ) -> Dict[str, Any]:
+        """
+        Analyze consensus across multiple documents.
+        
+        Returns consensus level (high/medium/low) and supporting evidence.
+        """
+        
+        # Compare extracted information across documents
+        all_numbers = []
+        all_dates = []
+        all_entities = []
+        
+        for doc_id, analysis in doc_analyses.items():
+            extracted = analysis.get('extracted_info', {})
+            all_numbers.extend(extracted.get('numbers', []))
+            all_dates.extend(extracted.get('dates', []))
+            all_entities.extend(extracted.get('entities', []))
+        
+        # Calculate overlap metrics
+        doc_count = len(doc_analyses)
+        
+        # Number consensus (how many docs have similar numbers)
+        number_consensus = self._calculate_value_consensus(all_numbers, doc_count)
+        
+        # Date consensus
+        date_consensus = self._calculate_value_consensus(all_dates, doc_count)
+        
+        # Entity overlap (common entities across documents)
+        entity_overlap = len(set(all_entities)) / max(len(all_entities), 1) if all_entities else 0
+        
+        # Overall consensus score
+        consensus_score = (number_consensus + date_consensus + entity_overlap) / 3
+        
+        # Determine consensus level
+        if consensus_score >= 0.7:
+            consensus_level = "high"
+            strength = "strong"
+        elif consensus_score >= 0.4:
+            consensus_level = "medium"
+            strength = "moderate"
+        else:
+            consensus_level = "low"
+            strength = "weak"
+        
+        return {
+            'consensus_level': consensus_level,
+            'consensus_score': consensus_score,
+            'strength': strength,
+            'number_agreement': number_consensus,
+            'date_agreement': date_consensus,
+            'entity_overlap': entity_overlap,
+            'supporting_documents': doc_count
+        }
+    
+    def _calculate_value_consensus(self, values: List[str], doc_count: int) -> float:
+        """Calculate consensus score for a list of values (numbers/dates)."""
+        if not values:
+            return 0.0
+        
+        from collections import Counter
+        value_counts = Counter(values)
+        
+        # Most common value and its frequency
+        if value_counts:
+            most_common_count = value_counts.most_common(1)[0][1]
+            return most_common_count / doc_count
+        
+        return 0.0
+    
+    def _detect_information_conflicts(
+        self,
+        doc_analyses: Dict[str, Dict]
+    ) -> List[Dict[str, Any]]:
+        """
+        Detect conflicts or contradictions between documents.
+        
+        Returns list of detected conflicts with severity ratings.
+        """
+        conflicts = []
+        
+        # Compare numbers across documents
+        doc_numbers = {}
+        for doc_id, analysis in doc_analyses.items():
+            numbers = analysis.get('extracted_info', {}).get('numbers', [])
+            if numbers:
+                doc_numbers[doc_id] = numbers
+        
+        # Check for conflicting numbers
+        if len(doc_numbers) >= 2:
+            doc_ids = list(doc_numbers.keys())
+            for i, doc_id1 in enumerate(doc_ids):
+                for doc_id2 in doc_ids[i+1:]:
+                    nums1 = set(doc_numbers[doc_id1])
+                    nums2 = set(doc_numbers[doc_id2])
+                    
+                    # If documents have completely different numbers, it's a potential conflict
+                    if nums1 and nums2 and not nums1.intersection(nums2):
+                        conflicts.append({
+                            'type': 'number_mismatch',
+                            'severity': 'medium',
+                            'documents': [doc_id1, doc_id2],
+                            'description': f'Documents contain different numerical values',
+                            'details': {
+                                doc_id1: list(nums1)[:5],
+                                doc_id2: list(nums2)[:5]
+                            }
+                        })
+        
+        # Compare dates
+        doc_dates = {}
+        for doc_id, analysis in doc_analyses.items():
+            dates = analysis.get('extracted_info', {}).get('dates', [])
+            if dates:
+                doc_dates[doc_id] = dates
+        
+        if len(doc_dates) >= 2:
+            date_sets = [set(dates) for dates in doc_dates.values()]
+            if len(set().union(*date_sets)) > len(doc_dates):
+                conflicts.append({
+                    'type': 'date_inconsistency',
+                    'severity': 'low',
+                    'documents': list(doc_dates.keys()),
+                    'description': 'Documents reference different dates',
+                    'details': {doc_id: dates for doc_id, dates in doc_dates.items()}
+                })
+        
+        return conflicts
+    
+    def _calculate_synthesis_confidence(
+        self,
+        consensus_result: Dict[str, Any],
+        conflicts: List[Dict],
+        doc_analyses: Dict[str, Dict]
+    ) -> float:
+        """
+        Calculate confidence score for multi-document synthesis.
+        
+        Factors:
+        - Consensus level (higher = more confidence)
+        - Number of conflicts (more conflicts = less confidence)
+        - Document quality scores
+        - Number of supporting documents
+        """
+        
+        # Base confidence from consensus
+        consensus_score = consensus_result.get('consensus_score', 0.5)
+        
+        # Penalty for conflicts
+        conflict_penalty = len(conflicts) * 0.1
+        
+        # Boost for document quality
+        avg_quality = sum(doc.get('quality_score', 0.5) for doc in doc_analyses.values()) / len(doc_analyses)
+        quality_boost = (avg_quality - 0.5) * 0.2
+        
+        # Boost for multiple supporting documents
+        doc_count_boost = min(len(doc_analyses) * 0.05, 0.15)
+        
+        # Calculate final confidence
+        confidence = consensus_score + quality_boost + doc_count_boost - conflict_penalty
+        
+        # Clamp to [0, 1]
+        return max(0.0, min(1.0, confidence))
+    
+    async def _resolve_conflicts(
+        self,
+        conflicts: List[Dict],
+        doc_analyses: Dict[str, Dict],
+        query: str
+    ) -> ReasoningStep:
+        """
+        Attempt to resolve detected conflicts.
+        
+        Strategy:
+        - Prioritize higher quality documents
+        - Use majority consensus
+        - Flag unresolvable conflicts
+        """
+        
+        resolutions = []
+        
+        for conflict in conflicts:
+            conflict_type = conflict['type']
+            severity = conflict['severity']
+            
+            # Determine resolution strategy based on conflict type
+            if conflict_type == 'number_mismatch':
+                # Use document with highest quality score
+                docs_involved = conflict['documents']
+                best_doc = max(docs_involved, key=lambda d: doc_analyses[d].get('quality_score', 0))
+                
+                resolutions.append({
+                    'conflict_type': conflict_type,
+                    'resolution_method': 'quality_based_selection',
+                    'selected_source': best_doc,
+                    'reasoning': f'Selected {best_doc} based on higher quality score'
+                })
+            
+            elif conflict_type == 'date_inconsistency':
+                # Flag as informational, usually not critical
+                resolutions.append({
+                    'conflict_type': conflict_type,
+                    'resolution_method': 'informational_flag',
+                    'reasoning': 'Multiple dates found across documents - context-dependent'
+                })
+        
+        return ReasoningStep(
+            step_type='conflict_resolution',
+            description=f'Resolved {len(resolutions)} conflicts across documents',
+            input_data={'conflicts': conflicts},
+            output_data={'resolutions': resolutions},
+            confidence=0.7,
+            sources=list(doc_analyses.keys())
+        )
     
     async def _generate_final_answer(
         self,

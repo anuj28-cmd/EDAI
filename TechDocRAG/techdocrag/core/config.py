@@ -69,14 +69,15 @@ class VectorDBConfig:
 @dataclass
 class LLMConfig:
     """Language model configuration."""
-    provider: str = "openai"  # openai, anthropic, huggingface, local
-    model_name: str = "gpt-3.5-turbo"
+    provider: str = "gemini"  # openai, anthropic, gemini, huggingface, local
+    model_name: str = "gemini-2.0-flash"
     api_key: Optional[str] = None
     base_url: Optional[str] = None
     temperature: float = 0.1
     max_tokens: int = 2048
     timeout: int = 30
     retry_attempts: int = 3
+    enable_synthesis: bool = True  # Enable LLM answer synthesis
 
 
 @dataclass

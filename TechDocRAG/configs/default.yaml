@@ -35,14 +35,15 @@ vector_db:
 
 # Language Model Configuration
 llm:
-  provider: "openai"  # Most reliable for production
-  model_name: "gpt-3.5-turbo"  # Cost-effective choice
-  api_key: null  # Set via OPENAI_API_KEY environment variable
+  provider: "gemini"  # Gemini LLM for answer synthesis
+  model_name: "gemini-2.0-flash"  # Google Gemini 2.0 Flash model (faster, free tier)
+  api_key: null  # Set via GEMINI_API_KEY environment variable
   base_url: null
   temperature: 0.1  # Low temperature for consistent responses
   max_tokens: 2048
   timeout: 30
   retry_attempts: 3
+  enable_synthesis: true  # Enable LLM-powered answer synthesis
 
 # Retrieval Configuration
 retrieval:

@@ -20,6 +20,8 @@ from ..utils.exceptions import RetrievalError, ReasoningError
 from ..retrieval.hybrid_retriever import HybridRetriever
 from ..reasoning.reasoning_engine import ReasoningEngine
 from ..reasoning.confidence_calculator import ConfidenceCalculator
+from ..reasoning.answer_synthesizer import AnswerSynthesizer
+from ..llm.gemini_client import GeminiClient
 
 logger = get_logger(__name__)
 
@@ -45,6 +47,29 @@ class QueryEngine:
         self.retriever = HybridRetriever(self.config)
         self.reasoning_engine = ReasoningEngine(self.config)
         self.confidence_calculator = ConfidenceCalculator(self.config.confidence)
+        
+        # Initialize LLM and Answer Synthesizer (Phase 3)
+        self.gemini_client = None
+        self.answer_synthesizer = None
+        if self.config.llm.enable_synthesis:
+            try:
+                self.gemini_client = GeminiClient(
+                    api_key=self.config.llm.api_key,
+                    model_name=self.config.llm.model_name,
+                    temperature=self.config.llm.temperature,
+                    max_tokens=self.config.llm.max_tokens
+                )
+                self.answer_synthesizer = AnswerSynthesizer(
+                    gemini_client=self.gemini_client,
+                    enable_synthesis=True
+                )
+                logger.info("LLM-powered answer synthesis enabled")
+            except Exception as e:
+                logger.warning(f"Failed to initialize LLM synthesis: {str(e)}. Falling back to template mode.")
+                self.answer_synthesizer = AnswerSynthesizer(enable_synthesis=False)
+        else:
+            self.answer_synthesizer = AnswerSynthesizer(enable_synthesis=False)
+            logger.info("LLM synthesis disabled - using template answers")
         
         # Query processing state
         self.document_store = {}  # In-memory document store
@@ -104,40 +129,41 @@ class QueryEngine:
             
             logger.info(f"Retrieved {len(retrieval_results)} relevant passages")
             
-            # Step 3: Determine if multi-document reasoning is needed
-            multi_doc_context = self._create_multi_document_context(retrieval_results, doc_ids)
+            # Step 3: Calculate retrieval confidence
+            retrieval_confidence = self._calculate_retrieval_confidence(retrieval_results)
             
-            # Step 4: Execute reasoning chain
-            reasoning_chain = await self._execute_reasoning_chain(
-                validated_query, retrieval_results, multi_doc_context
-            )
+            # Step 4: Use Answer Synthesizer for LLM-powered response (Phase 3)
+            if self.answer_synthesizer:
+                response = await self.answer_synthesizer.synthesize_answer(
+                    question=validated_query,
+                    retrieved_chunks=retrieval_results,
+                    retrieval_confidence=retrieval_confidence
+                )
+            else:
+                # Fallback to old reasoning chain method
+                multi_doc_context = self._create_multi_document_context(retrieval_results, doc_ids)
+                reasoning_chain = await self._execute_reasoning_chain(
+                    validated_query, retrieval_results, multi_doc_context
+                )
+                answer = await self._generate_answer(validated_query, reasoning_chain)
+                confidence = await self._calculate_confidence(
+                    validated_query, retrieval_results, reasoning_chain, answer
+                )
+                sources = self._create_source_attributions(retrieval_results, reasoning_chain)
+                calculations = self._extract_calculations(reasoning_chain)
+                
+                response = QueryResponse(
+                    query=validated_query,
+                    answer=answer,
+                    confidence=confidence,
+                    sources=sources,
+                    reasoning_steps=reasoning_chain,
+                    processing_time=0.0
+                )
             
-            # Step 5: Generate final answer
-            answer = await self._generate_answer(validated_query, reasoning_chain)
-            
-            # Step 6: Calculate confidence scores
-            confidence = await self._calculate_confidence(
-                validated_query, retrieval_results, reasoning_chain, answer
-            )
-            
-            # Step 7: Create source attributions
-            sources = self._create_source_attributions(retrieval_results, reasoning_chain)
-            
-            # Step 8: Extract calculations if any
-            calculations = self._extract_calculations(reasoning_chain)
-            
-            # Step 9: Compile response
+            # Update response time
             response_time = (datetime.now() - start_time).total_seconds()
-            
-            response = QueryResponse(
-                query=validated_query,
-                answer=answer,
-                confidence=confidence,
-                sources=sources,
-                reasoning_chain=reasoning_chain,
-                calculations=calculations,
-                response_time=response_time
-            )
+            response.processing_time = response_time
             
             logger.info(f"Query processed successfully in {response_time:.2f}s with confidence {confidence.overall:.2f}",
                        extra={'request_id': request_id})

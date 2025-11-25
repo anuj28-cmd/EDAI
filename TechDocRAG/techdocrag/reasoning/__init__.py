@@ -3,9 +3,11 @@
 from .reasoning_engine import ReasoningEngine
 from .calculation_engine import CalculationEngine
 from .confidence_calculator import ConfidenceCalculator
+from .answer_synthesizer import AnswerSynthesizer
 
 __all__ = [
     'ReasoningEngine',
     'CalculationEngine',
-    'ConfidenceCalculator'
+    'ConfidenceCalculator',
+    'AnswerSynthesizer'
 ]

@@ -102,6 +102,11 @@ class APIError(TechDocRAGError):
     pass
 
 
+class LLMError(TechDocRAGError):
+    """Raised when LLM operations fail."""
+    pass
+
+
 class TimeoutError(TechDocRAGError):
     """Raised when operations timeout."""
     pass
